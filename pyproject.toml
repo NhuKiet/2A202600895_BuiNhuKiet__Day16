@@ -1,0 +1,5 @@
+[project]
+name = "day16-track2-assignment"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = []

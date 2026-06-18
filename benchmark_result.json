@@ -1,0 +1,12 @@
+{
+    "Data Load Time": "2.5540 seconds",
+    "Training Time": "1.7881 seconds",
+    "Best Iteration": 1,
+    "AUC-ROC": "0.9367",
+    "Accuracy": "0.9990",
+    "F1-Score": "0.7421",
+    "Precision": "0.6667",
+    "Recall": "0.8367",
+    "Inference latency (1 row)": "0.7000 ms",
+    "Inference throughput (1000 rows)": "0.9029 ms"
+}
