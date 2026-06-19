@@ -91,54 +91,140 @@ const STATUS_META = {
   },
 };
 
-/* Circular battery-style progress used in hero — animates from 0 → value on mount. */
-const CircularBattery = ({ value = 0, size = 110, stroke = 10 }) => {
+/* Xiaomi-style electric charging ring on a dark card. */
+const XiaomiCharging = ({ value = 0, size = 124 }) => {
   const [fill, setFill] = useState(0);
   useEffect(() => {
-    const t = setTimeout(() => setFill(value), 120);
+    const t = setTimeout(() => setFill(value), 150);
     return () => clearTimeout(t);
   }, [value]);
 
-  const r = (size - stroke) / 2;
+  const stroke = 5;
+  const r = (size - stroke - 14) / 2;
+  const cx = size / 2;
+  const cy = size / 2;
   const c = 2 * Math.PI * r;
   const offset = c - (fill / 100) * c;
 
   return (
-    <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="-rotate-90">
+    <div className="relative inline-flex flex-col items-center" style={{ width: size }}>
+      <svg
+        width={size}
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
+        className="overflow-visible"
+      >
         <defs>
-          <linearGradient id="cb-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#2563EB" />
-            <stop offset="100%" stopColor="#10B981" />
+          <filter id="xm-glow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="3" result="b1" />
+            <feGaussianBlur in="b1" stdDeviation="6" result="b2" />
+            <feMerge>
+              <feMergeNode in="b2" />
+              <feMergeNode in="b1" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="xm-soft" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2" />
+          </filter>
+          <linearGradient id="xm-stroke" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#60a5fa" />
+            <stop offset="50%" stopColor="#3b82f6" />
+            <stop offset="100%" stopColor="#7c3aed" />
           </linearGradient>
         </defs>
-        {/* track */}
+
+        {/* outer ambient halo */}
         <circle
-          cx={size / 2}
-          cy={size / 2}
+          cx={cx}
+          cy={cy}
+          r={r + 6}
+          fill="none"
+          stroke="#3b82f6"
+          strokeWidth="2"
+          opacity="0.15"
+          filter="url(#xm-soft)"
+        />
+
+        {/* faint track */}
+        <circle
+          cx={cx}
+          cy={cy}
           r={r}
-          stroke="#E2E8F0"
+          stroke="rgba(255,255,255,0.06)"
           strokeWidth={stroke}
           fill="transparent"
         />
-        {/* charging fill */}
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          stroke="url(#cb-grad)"
-          strokeWidth={stroke}
-          strokeLinecap="round"
-          fill="transparent"
-          strokeDasharray={c}
-          strokeDashoffset={offset}
-          style={{ transition: "stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1)" }}
-        />
+
+        <g style={{ transform: "rotate(-90deg)", transformOrigin: `${cx}px ${cy}px` }}>
+          {/* wide outer blurred glow */}
+          <circle
+            cx={cx}
+            cy={cy}
+            r={r}
+            stroke="#3b82f6"
+            strokeWidth={stroke + 8}
+            strokeLinecap="round"
+            fill="transparent"
+            strokeDasharray={c}
+            strokeDashoffset={offset}
+            opacity="0.55"
+            filter="url(#xm-glow)"
+            style={{ transition: "stroke-dashoffset 1.8s cubic-bezier(0.22,1,0.36,1)" }}
+          />
+          {/* mid glow */}
+          <circle
+            cx={cx}
+            cy={cy}
+            r={r}
+            stroke="url(#xm-stroke)"
+            strokeWidth={stroke + 2}
+            strokeLinecap="round"
+            fill="transparent"
+            strokeDasharray={c}
+            strokeDashoffset={offset}
+            opacity="0.85"
+            filter="url(#xm-soft)"
+            style={{ transition: "stroke-dashoffset 1.8s cubic-bezier(0.22,1,0.36,1)" }}
+          />
+          {/* sharp core stroke */}
+          <circle
+            cx={cx}
+            cy={cy}
+            r={r}
+            stroke="#dbeafe"
+            strokeWidth={stroke - 2}
+            strokeLinecap="round"
+            fill="transparent"
+            strokeDasharray={c}
+            strokeDashoffset={offset}
+            style={{ transition: "stroke-dashoffset 1.8s cubic-bezier(0.22,1,0.36,1)" }}
+          />
+        </g>
+
+        {/* electric arcs above ring */}
+        <g className="xm-arcs" filter="url(#xm-glow)">
+          <path
+            d={`M ${cx - 22} ${cy - r - 2} L ${cx - 14} ${cy - r - 14} L ${cx - 8} ${cy - r - 6} L ${cx} ${cy - r - 18} L ${cx + 8} ${cy - r - 8} L ${cx + 14} ${cy - r - 16} L ${cx + 22} ${cy - r - 4}`}
+            stroke="#93c5fd"
+            strokeWidth="1.5"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity="0.9"
+          />
+        </g>
       </svg>
-      {/* center label */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-        <span className="text-[11px] font-medium text-slate-400 tracking-wide">⚡ Đang nạp</span>
-        <span className="mt-0.5 text-[1.35rem] font-bold text-slate-900 tabular-nums">
+
+      {/* plasma trail below the ring */}
+      <span aria-hidden className="xm-tail pointer-events-none absolute left-1/2 -translate-x-1/2 top-[58%] h-16 w-[6px] rounded-full bg-gradient-to-b from-blue-400 via-blue-500/60 to-transparent blur-[3px]" />
+
+      {/* center label overlay */}
+      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center leading-none">
+        <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-blue-300/80">
+          Đang nạp
+        </span>
+        <span className="mt-1 text-2xl font-bold tabular-nums text-white drop-shadow-[0_0_8px_rgba(96,165,250,0.6)]">
           {Math.round(fill)}%
         </span>
       </div>
@@ -392,17 +478,23 @@ export default function StudentDashboard() {
               </p>
             </div>
 
-            {/* Right: circular battery-charging progress */}
+            {/* Right: Xiaomi-style charging card (dark) */}
             <div
               data-testid={STUDENT.heroProgressRing}
-              className="flex shrink-0 items-center gap-4 rounded-2xl bg-white px-5 py-4 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.35)] ring-1 ring-slate-100"
+              className="relative flex shrink-0 items-center gap-5 overflow-hidden rounded-2xl bg-gradient-to-br from-[#070b1c] via-[#0b1224] to-[#0a0f24] px-5 py-4 ring-1 ring-blue-500/30 shadow-[0_18px_50px_-12px_rgba(37,99,235,0.55),0_0_0_1px_rgba(96,165,250,0.15)_inset]"
             >
-              <CircularBattery value={stats.overall} size={110} stroke={10} />
-              <div className="leading-tight">
-                <p data-testid={STUDENT.heroProgressLabel} className="text-sm font-semibold text-slate-900">
+              {/* ambient glow inside card */}
+              <div aria-hidden className="pointer-events-none absolute -top-10 left-1/4 h-32 w-32 rounded-full bg-blue-500/30 blur-3xl" />
+              <div aria-hidden className="pointer-events-none absolute -bottom-12 right-6 h-28 w-28 rounded-full bg-indigo-500/25 blur-3xl" />
+
+              <div className="relative">
+                <XiaomiCharging value={stats.overall} size={124} />
+              </div>
+              <div className="relative leading-tight">
+                <p data-testid={STUDENT.heroProgressLabel} className="text-sm font-semibold text-white">
                   Tiến độ chung
                 </p>
-                <p data-testid={STUDENT.heroProgressCount} className="mt-0.5 text-xs text-slate-500 tabular-nums">
+                <p data-testid={STUDENT.heroProgressCount} className="mt-0.5 text-xs text-blue-200/80 tabular-nums">
                   {stats.doneScenarios}/{stats.totalScenarios} tình huống
                 </p>
                 <span

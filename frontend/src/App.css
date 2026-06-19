@@ -58,3 +58,53 @@
         opacity: 0;
     }
 }
+
+/* Xiaomi-style charging effects */
+.xm-arcs {
+    animation: xm-arc-flicker 1.6s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes xm-arc-flicker {
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: translateY(0px) scaleX(1);
+    }
+    20% {
+        opacity: 1;
+        transform: translateY(-1px) scaleX(1.05);
+    }
+    45% {
+        opacity: 0.6;
+        transform: translateY(0px) scaleX(0.98);
+    }
+    70% {
+        opacity: 0.95;
+        transform: translateY(-1px) scaleX(1.04);
+    }
+}
+
+.xm-tail {
+    animation: xm-tail-pulse 1.6s ease-in-out infinite;
+    transform-origin: top center;
+}
+
+@keyframes xm-tail-pulse {
+    0%,
+    100% {
+        opacity: 0.45;
+        transform: translateX(-50%) scaleY(0.85);
+    }
+    50% {
+        opacity: 0.95;
+        transform: translateX(-50%) scaleY(1.15);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xm-arcs,
+    .xm-tail {
+        animation: none;
+    }
+}
