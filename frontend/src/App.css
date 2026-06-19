@@ -275,7 +275,23 @@
     .celebration-fade-in,
     .celebration-pop,
     .celebration-check,
-    .confetti-piece {
+    .confetti-piece,
+    .play-walk {
         animation: none !important;
+    }
+}
+
+/* mascot bobbing while walking between game stations */
+.play-walk {
+    animation: play-walk 0.4s ease-in-out infinite;
+}
+
+@keyframes play-walk {
+    0%,
+    100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-4px) rotate(3deg);
     }
 }
