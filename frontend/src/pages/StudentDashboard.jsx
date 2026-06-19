@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   LogOut,
   ClipboardCheck,
@@ -8,9 +8,6 @@ import {
   Sparkles,
   MessageCircle,
   RotateCcw,
-  ArrowRight,
-  Flame,
-  Target,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RobotMascot } from "@/components/RobotMascot";
@@ -94,42 +91,38 @@ const STATUS_META = {
   },
 };
 
-/* Circular progress ring used in hero. */
-const ProgressRing = ({
-  value = 0,
-  size = 110,
-  stroke = 9,
-  trackColor = "rgba(255,255,255,0.25)",
-  barColor = "#ffffff",
-  gradientDefs = null,
-}) => {
-  const r = (size - stroke) / 2;
-  const c = 2 * Math.PI * r;
-  const offset = c - (value / 100) * c;
+/* Battery-style progress used in hero — fills from 0 → value on mount. */
+const BatteryProgress = ({ value = 0, width = 200 }) => {
+  const [fill, setFill] = useState(0);
+  useEffect(() => {
+    const t = setTimeout(() => setFill(value), 120);
+    return () => clearTimeout(t);
+  }, [value]);
+
   return (
-    <svg width={size} height={size} className="-rotate-90">
-      {gradientDefs}
-      <circle
-        cx={size / 2}
-        cy={size / 2}
-        r={r}
-        stroke={trackColor}
-        strokeWidth={stroke}
-        fill="transparent"
-      />
-      <circle
-        cx={size / 2}
-        cy={size / 2}
-        r={r}
-        stroke={barColor}
-        strokeWidth={stroke}
-        strokeLinecap="round"
-        fill="transparent"
-        strokeDasharray={c}
-        strokeDashoffset={offset}
-        style={{ transition: "stroke-dashoffset .8s ease" }}
-      />
-    </svg>
+    <div className="flex items-center gap-1">
+      {/* battery body */}
+      <div
+        className="relative h-7 rounded-md border-2 border-slate-300 bg-slate-100 p-[3px] overflow-hidden"
+        style={{ width }}
+      >
+        <div
+          className="relative h-full rounded-sm bg-gradient-to-r from-[#2563EB] to-[#10B981] transition-[width] duration-[1600ms] ease-out"
+          style={{ width: `${fill}%` }}
+        >
+          {/* moving shimmer while filling */}
+          <span
+            aria-hidden
+            className="absolute inset-y-0 right-0 w-6 bg-gradient-to-r from-transparent via-white/45 to-transparent"
+            style={{
+              animation: "battery-shimmer 1.6s ease-in-out infinite",
+            }}
+          />
+        </div>
+      </div>
+      {/* battery cap */}
+      <div className="h-3.5 w-1.5 rounded-r-sm bg-slate-300" />
+    </div>
   );
 };
 
@@ -344,34 +337,26 @@ export default function StudentDashboard() {
               </p>
             </div>
 
-            {/* Right: progress ring — solid white card for high readability */}
+            {/* Right: battery-style progress */}
             <div
               data-testid={STUDENT.heroProgressRing}
-              className="flex shrink-0 items-center gap-4 rounded-2xl bg-white px-5 py-4 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.35)] ring-1 ring-slate-100"
+              className="flex shrink-0 flex-col gap-2.5 rounded-2xl bg-white px-5 py-4 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.35)] ring-1 ring-slate-100 min-w-[260px]"
             >
-              <div className="relative inline-flex items-center justify-center">
-                <ProgressRing
-                  value={stats.overall}
-                  size={92}
-                  stroke={9}
-                  trackColor="#E2E8F0"
-                  barColor="#2563EB"
-                />
+              <div className="flex items-center justify-between gap-4">
+                <p data-testid={STUDENT.heroProgressLabel} className="text-sm font-semibold text-slate-900">
+                  Tiến độ chung
+                </p>
                 <span
                   data-testid={STUDENT.heroProgressPercent}
-                  className="absolute text-lg font-bold text-slate-900 tabular-nums"
+                  className="text-xl font-bold text-slate-900 tabular-nums leading-none"
                 >
                   {stats.overall}%
                 </span>
               </div>
-              <div className="leading-tight">
-                <p data-testid={STUDENT.heroProgressLabel} className="text-sm font-semibold text-slate-900">
-                  Tiến độ chung
-                </p>
-                <p data-testid={STUDENT.heroProgressCount} className="mt-0.5 text-xs text-slate-500 tabular-nums">
-                  {stats.doneScenarios}/{stats.totalScenarios} tình huống
-                </p>
-              </div>
+              <BatteryProgress value={stats.overall} width={220} />
+              <p data-testid={STUDENT.heroProgressCount} className="text-xs text-slate-500 tabular-nums">
+                {stats.doneScenarios}/{stats.totalScenarios} tình huống
+              </p>
             </div>
           </div>
         </section>

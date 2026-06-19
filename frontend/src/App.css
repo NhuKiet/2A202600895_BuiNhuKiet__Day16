@@ -43,3 +43,18 @@
         animation: none;
     }
 }
+
+/* battery shimmer used by hero progress */
+@keyframes battery-shimmer {
+    0% {
+        transform: translateX(8px);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+}
