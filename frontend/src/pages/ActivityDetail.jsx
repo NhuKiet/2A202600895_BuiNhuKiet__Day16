@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { VinLifeSkillLogo } from "@/components/VinLifeSkillLogo";
-import { XiaomiChargingCard } from "@/components/XiaomiCharging";
 import { ACTIVITY, ACTIVITY_DETAILS } from "@/constants/activityData";
 
 const USER = { initials: "NA", name: "Nguyễn An", role: "Học sinh" };
@@ -234,10 +233,6 @@ export default function ActivityDetail() {
     );
   }
 
-  const done = activity.scenarios.filter((s) => s.status === "completed").length;
-  const total = activity.scenarios.length;
-  const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-
   return (
     <div
       data-testid={ACTIVITY.page}
@@ -282,7 +277,7 @@ export default function ActivityDetail() {
 
         {/* Activity header card */}
         <section className="mt-3 rounded-3xl bg-white p-6 sm:p-8 ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_30px_-12px_rgba(15,23,42,0.1)]">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-md bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700 ring-1 ring-blue-100">
@@ -310,19 +305,6 @@ export default function ActivityDetail() {
                 Hãy hoàn thành các tình huống dưới đây bằng cách trò chuyện với AI. Mỗi ải vượt qua sẽ nạp thêm <span className="text-amber-600 font-semibold">năng lượng</span> cho hành trình của em.
               </p>
             </div>
-
-            {/* compact progress (Xiaomi-style, matches dashboard hero) */}
-            <XiaomiChargingCard
-              value={pct}
-              size={108}
-              label="Tiến độ"
-              caption={`${done}/${total} ải đã qua`}
-              testIds={{
-                root: ACTIVITY.progressRing,
-                percent: ACTIVITY.progressPercent,
-                caption: ACTIVITY.progressCount,
-              }}
-            />
           </div>
         </section>
 
