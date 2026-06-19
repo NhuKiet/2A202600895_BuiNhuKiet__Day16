@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { VinLifeSkillLogo } from "@/components/VinLifeSkillLogo";
+import { XiaomiChargingCard } from "@/components/XiaomiCharging";
 import { ACTIVITY, ACTIVITY_DETAILS } from "@/constants/activityData";
 
 const USER = { initials: "NA", name: "Nguyễn An", role: "Học sinh" };
@@ -314,44 +315,18 @@ export default function ActivityDetail() {
               </p>
             </div>
 
-            {/* compact progress */}
-            <div
-              data-testid={ACTIVITY.progressRing}
-              className="flex items-center gap-4 rounded-2xl bg-gradient-to-br from-blue-50 to-emerald-50 px-5 py-4 ring-1 ring-blue-100"
-            >
-              <div className="relative inline-flex items-center justify-center">
-                <svg width="80" height="80" className="-rotate-90">
-                  <defs>
-                    <linearGradient id="actd-grad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#2563EB" />
-                      <stop offset="100%" stopColor="#10B981" />
-                    </linearGradient>
-                  </defs>
-                  <circle cx="40" cy="40" r="34" stroke="#E2E8F0" strokeWidth="7" fill="transparent" />
-                  <circle
-                    cx="40" cy="40" r="34"
-                    stroke="url(#actd-grad)"
-                    strokeWidth="7"
-                    strokeLinecap="round"
-                    fill="transparent"
-                    strokeDasharray={2 * Math.PI * 34}
-                    strokeDashoffset={2 * Math.PI * 34 - (pct / 100) * 2 * Math.PI * 34}
-                  />
-                </svg>
-                <span
-                  data-testid={ACTIVITY.progressPercent}
-                  className="absolute text-base font-bold text-slate-900 tabular-nums"
-                >
-                  {pct}%
-                </span>
-              </div>
-              <div className="leading-tight">
-                <p className="text-sm font-semibold text-slate-900">Tiến độ</p>
-                <p data-testid={ACTIVITY.progressCount} className="mt-0.5 text-xs text-slate-500 tabular-nums">
-                  {done}/{total} ải đã qua
-                </p>
-              </div>
-            </div>
+            {/* compact progress (Xiaomi-style, matches dashboard hero) */}
+            <XiaomiChargingCard
+              value={pct}
+              size={108}
+              label="Tiến độ"
+              caption={`${done}/${total} ải đã qua`}
+              testIds={{
+                root: ACTIVITY.progressRing,
+                percent: ACTIVITY.progressPercent,
+                caption: ACTIVITY.progressCount,
+              }}
+            />
           </div>
         </section>
 
