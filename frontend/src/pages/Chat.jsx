@@ -8,8 +8,9 @@ import {
   GraduationCap,
   Bot,
   CheckCircle2,
-  RefreshCcw,
   Lightbulb,
+  Trophy,
+  Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { VinLifeSkillLogo } from "@/components/VinLifeSkillLogo";
@@ -69,8 +70,15 @@ export default function Chat() {
   const [messages, setMessages] = useState(() => (scenario ? seedMessages(scenario) : []));
   const [draft, setDraft] = useState("");
   const [thinking, setThinking] = useState(false);
+  const [celebrating, setCelebrating] = useState(false);
+  const [done, setDone] = useState(scenario?.status === "completed");
   const endRef = useRef(null);
   const inputRef = useRef(null);
+
+  const hasUserSent = useMemo(
+    () => messages.some((m) => m.role === "user"),
+    [messages]
+  );
 
   // auto-scroll to newest message
   useEffect(() => {
@@ -82,7 +90,7 @@ export default function Chat() {
     inputRef.current?.focus();
   }, []);
 
-  const isCompleted = scenario?.status === "completed";
+  const isCompleted = done;
 
   const send = (text) => {
     const value = (text ?? draft).trim();
@@ -237,14 +245,19 @@ export default function Chat() {
                   <p className="text-[11px] text-slate-500">Đang trực tuyến</p>
                 </div>
               </div>
-              <button
+              <Button
+                data-testid="chat-complete-button"
                 type="button"
-                onClick={() => setMessages(seedMessages(scenario))}
-                className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-blue-600 transition-colors"
+                onClick={() => {
+                  setCelebrating(true);
+                  setDone(true);
+                }}
+                disabled={isCompleted || !hasUserSent}
+                className="h-9 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-medium shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <RefreshCcw className="h-3.5 w-3.5" />
-                Bắt đầu lại
-              </button>
+                <CheckCircle2 className="mr-1.5 h-4 w-4" />
+                {isCompleted ? "Đã hoàn thành" : "Hoàn thành"}
+              </Button>
             </div>
 
             {/* messages */}
@@ -319,6 +332,14 @@ export default function Chat() {
           </section>
         </div>
       </main>
+
+      {celebrating && (
+        <CelebrationOverlay
+          activityId={activity.id}
+          onClose={() => setCelebrating(false)}
+          navigate={navigate}
+        />
+      )}
     </div>
   );
 }
@@ -373,3 +394,102 @@ const TypingIndicator = () => (
     </div>
   </div>
 );
+
+/* ─────────────  Celebration  ───────────── */
+const CONFETTI_COLORS = ["#2563EB", "#10B981", "#F59E0B", "#EC4899", "#8B5CF6", "#06B6D4"];
+const CONFETTI_PIECES = Array.from({ length: 40 }, (_, i) => ({
+  id: i,
+  // angle in degrees, distance (px), delay (s), color, size, rotateEnd
+  angle: (360 / 40) * i + Math.random() * 8,
+  distance: 220 + Math.random() * 180,
+  delay: Math.random() * 0.2,
+  duration: 1.4 + Math.random() * 0.8,
+  color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+  size: 6 + Math.random() * 6,
+  rotateEnd: 360 + Math.random() * 540,
+}));
+
+const CelebrationOverlay = ({ activityId, onClose, navigate }) => {
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return (
+    <div
+      data-testid="chat-celebration"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm celebration-fade-in"
+      role="dialog"
+      aria-modal="true"
+    >
+      {/* confetti origin (center of viewport) */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+        <div className="relative h-0 w-0">
+          {CONFETTI_PIECES.map((p) => {
+            const rad = (p.angle * Math.PI) / 180;
+            const dx = Math.cos(rad) * p.distance;
+            const dy = Math.sin(rad) * p.distance;
+            return (
+              <span
+                key={p.id}
+                className="confetti-piece"
+                style={{
+                  background: p.color,
+                  width: p.size,
+                  height: p.size * 0.4,
+                  animationDelay: `${p.delay}s`,
+                  animationDuration: `${p.duration}s`,
+                  // pass target offsets via CSS vars
+                  ["--dx"]: `${dx}px`,
+                  ["--dy"]: `${dy}px`,
+                  ["--rot"]: `${p.rotateEnd}deg`,
+                }}
+              />
+            );
+          })}
+        </div>
+      </div>
+
+      {/* card */}
+      <div className="relative w-full max-w-md rounded-3xl bg-white p-8 text-center ring-1 ring-slate-100 shadow-2xl celebration-pop">
+        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-white shadow-[0_10px_30px_-8px_rgba(16,185,129,0.6)] celebration-check">
+          <Trophy className="h-10 w-10" strokeWidth={2.2} />
+        </div>
+        <h2 className="mt-5 text-2xl font-bold text-slate-900">
+          Tuyệt vời, em đã hoàn thành!
+        </h2>
+        <p className="mt-2 text-sm text-slate-500">
+          Cố gắng của em đã được ghi nhận. Tiếp tục chinh phục các ải tiếp theo nhé.
+        </p>
+
+        <div className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1.5 ring-1 ring-amber-100">
+          <Zap className="h-4 w-4 text-amber-500" />
+          <span className="text-xs font-semibold text-amber-700">
+            +1 ải được nạp năng lượng
+          </span>
+        </div>
+
+        <div className="mt-6 flex flex-col-reverse sm:flex-row gap-2 sm:justify-center">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={onClose}
+            className="h-10 rounded-xl border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-medium"
+          >
+            Ở lại trang chat
+          </Button>
+          <Button
+            type="button"
+            onClick={() => navigate(`/activity/${activityId}`)}
+            className="h-10 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#1D4ED8] hover:to-[#1E40AF] text-white font-medium shadow-sm"
+          >
+            Về chặng đường
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};
