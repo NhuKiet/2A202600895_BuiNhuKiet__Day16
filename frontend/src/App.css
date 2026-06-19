@@ -37,21 +37,20 @@
     }
 }
 
-/* eyes blinking every ~4s */
-.sprout-blink {
-    transform-box: fill-box;
-    animation: sprout-blink 4.6s infinite;
+/* eyes blinking — applied per-eye so each closes around its own center */
+.sprout-eye {
+    animation: sprout-blink 4.8s infinite;
 }
 
 @keyframes sprout-blink {
     0%,
-    92%,
+    93%,
     100% {
         transform: scaleY(1);
     }
     95%,
-    97% {
-        transform: scaleY(0.1);
+    96.5% {
+        transform: scaleY(0.08);
     }
 }
 
@@ -109,7 +108,7 @@
 @media (prefers-reduced-motion: reduce) {
     .sprout-body,
     .sprout-wave,
-    .sprout-blink,
+    .sprout-eye,
     .sprout-dew,
     .robot-ping,
     .robot-wave {
