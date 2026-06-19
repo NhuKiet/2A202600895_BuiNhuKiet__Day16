@@ -1,6 +1,5 @@
 import React from "react";
-import { Link, useParams, useNavigate } from "react-router-dom";
-import {
+import { Link, useParams, useNavigate } from "react-router-dom";import {
   ArrowLeft,
   LogOut,
   GraduationCap,
@@ -128,10 +127,11 @@ const Timeline = ({ scenarios }) => {
 };
 
 /* ─────────────  Scenario Card  ───────────── */
-const ScenarioCard = ({ scenario, index }) => {
+const ScenarioCard = ({ activityId, scenario, index }) => {
   const meta = SCN_META[scenario.status];
   const isLocked = scenario.status === "locked";
   const isCompleted = scenario.status === "completed";
+  const chatHref = `/activity/${activityId}/scenario/${scenario.id}`;
 
   return (
     <article
@@ -181,20 +181,26 @@ const ScenarioCard = ({ scenario, index }) => {
             </Button>
           ) : isCompleted ? (
             <Button
+              asChild
               data-testid={ACTIVITY.scenarioAction(scenario.id)}
               variant="outline"
               className="h-10 rounded-xl border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-medium"
             >
-              <RotateCcw className="mr-2 h-4 w-4" />
-              Xem lại
+              <Link to={chatHref}>
+                <RotateCcw className="mr-2 h-4 w-4" />
+                Xem lại
+              </Link>
             </Button>
           ) : (
             <Button
+              asChild
               data-testid={ACTIVITY.scenarioAction(scenario.id)}
               className="h-10 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-medium shadow-sm"
             >
-              <MessageCircle className="mr-2 h-4 w-4" />
-              {scenario.status === "in_progress" ? "Tiếp tục" : "Bắt đầu"}
+              <Link to={chatHref}>
+                <MessageCircle className="mr-2 h-4 w-4" />
+                {scenario.status === "in_progress" ? "Tiếp tục" : "Bắt đầu"}
+              </Link>
             </Button>
           )}
         </div>
@@ -317,7 +323,7 @@ export default function ActivityDetail() {
             className="space-y-4"
           >
             {activity.scenarios.map((s, idx) => (
-              <ScenarioCard key={s.id} scenario={s} index={idx} />
+              <ScenarioCard key={s.id} activityId={activity.id} scenario={s} index={idx} />
             ))}
           </div>
         </div>
