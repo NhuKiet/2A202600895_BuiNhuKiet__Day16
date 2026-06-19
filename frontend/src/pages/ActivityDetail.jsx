@@ -158,10 +158,6 @@ const ScenarioCard = ({ scenario, index }) => {
               <span className={`h-1.5 w-1.5 rounded-full ${meta.dot}`} />
               {meta.label}
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700 ring-1 ring-indigo-100">
-              <Zap className="h-3 w-3" />
-              +{scenario.energy} năng lượng
-            </span>
           </div>
           {/* desc */}
           <p
@@ -311,7 +307,7 @@ export default function ActivityDetail() {
                 data-testid={ACTIVITY.meta}
                 className="mt-2 text-sm text-slate-500"
               >
-                Hãy hoàn thành các tình huống dưới đây bằng cách trò chuyện với AI. Mỗi ải vượt qua sẽ <span className="text-amber-600 font-semibold">+{activity.scenarios[0]?.energy ?? 10} năng lượng</span> cho hành trình của em.
+                Hãy hoàn thành các tình huống dưới đây bằng cách trò chuyện với AI. Mỗi ải vượt qua sẽ nạp thêm <span className="text-amber-600 font-semibold">năng lượng</span> cho hành trình của em.
               </p>
             </div>
 
