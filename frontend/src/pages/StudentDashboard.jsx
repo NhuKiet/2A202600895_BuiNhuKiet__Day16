@@ -201,23 +201,25 @@ const XiaomiCharging = ({ value = 0, size = 124 }) => {
             style={{ transition: "stroke-dashoffset 1.8s cubic-bezier(0.22,1,0.36,1)" }}
           />
         </g>
-
-        {/* electric arcs above ring */}
-        <g className="xm-arcs" filter="url(#xm-glow)">
-          <path
-            d={`M ${cx - 22} ${cy - r - 2} L ${cx - 14} ${cy - r - 14} L ${cx - 8} ${cy - r - 6} L ${cx} ${cy - r - 18} L ${cx + 8} ${cy - r - 8} L ${cx + 14} ${cy - r - 16} L ${cx + 22} ${cy - r - 4}`}
-            stroke="#93c5fd"
-            strokeWidth="1.5"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            opacity="0.9"
-          />
-        </g>
       </svg>
 
-      {/* plasma trail below the ring */}
-      <span aria-hidden className="xm-tail pointer-events-none absolute left-1/2 -translate-x-1/2 top-[58%] h-16 w-[6px] rounded-full bg-gradient-to-b from-blue-400 via-blue-500/60 to-transparent blur-[3px]" />
+      {/* energy stream flowing UP into the ring from below */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 -translate-x-1/2"
+        style={{ top: `${cy + r - 2}px`, height: 80, width: 14 }}
+      >
+        {/* outer wide halo */}
+        <span className="xm-stream absolute inset-x-[-6px] inset-y-0 rounded-full bg-gradient-to-t from-transparent via-blue-500/45 to-blue-300/85 blur-md" />
+        {/* mid glow */}
+        <span className="xm-stream absolute inset-x-[3px] inset-y-0 rounded-full bg-gradient-to-t from-transparent via-blue-400/70 to-blue-200 blur-[2px]" />
+        {/* sharp core */}
+        <span className="xm-stream absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[2px] rounded-full bg-gradient-to-t from-transparent via-blue-200 to-white" />
+        {/* rising particles */}
+        <span className="xm-particle xm-particle-1 absolute left-1/2 -translate-x-1/2 h-1.5 w-1.5 rounded-full bg-cyan-200 shadow-[0_0_6px_2px_rgba(147,197,253,0.9)]" />
+        <span className="xm-particle xm-particle-2 absolute left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-blue-200 shadow-[0_0_6px_2px_rgba(147,197,253,0.8)]" />
+        <span className="xm-particle xm-particle-3 absolute left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-white shadow-[0_0_5px_2px_rgba(191,219,254,0.9)]" />
+      </div>
 
       {/* center label overlay */}
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center leading-none">
