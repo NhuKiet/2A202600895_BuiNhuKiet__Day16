@@ -9,7 +9,6 @@ import {
   Lock,
   MessageCircle,
   RotateCcw,
-  Star,
   Zap,
   Trophy,
 } from "lucide-react";
@@ -129,18 +128,6 @@ const Timeline = ({ scenarios }) => {
 };
 
 /* ─────────────  Scenario Card  ───────────── */
-const StarRating = ({ score, max = 5 }) => (
-  <div className="inline-flex items-center gap-0.5" aria-label={`${score} trên ${max} sao`}>
-    {Array.from({ length: max }).map((_, i) => (
-      <Star
-        key={i}
-        className={`h-4 w-4 ${i < score ? "fill-amber-400 text-amber-400" : "text-slate-200 fill-slate-200"}`}
-        strokeWidth={1.5}
-      />
-    ))}
-  </div>
-);
-
 const ScenarioCard = ({ scenario, index }) => {
   const meta = SCN_META[scenario.status];
   const isLocked = scenario.status === "locked";
@@ -182,19 +169,6 @@ const ScenarioCard = ({ scenario, index }) => {
           >
             {scenario.desc}
           </p>
-
-          {/* stars when completed */}
-          {isCompleted && (
-            <div
-              data-testid={ACTIVITY.scenarioScore(scenario.id)}
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-amber-50/70 px-3 py-1.5 ring-1 ring-amber-100"
-            >
-              <StarRating score={scenario.score} />
-              <span className="text-xs font-medium text-amber-700">
-                {scenario.score}/5 điểm
-              </span>
-            </div>
-          )}
         </div>
 
         {/* action */}
