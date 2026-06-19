@@ -1,55 +1,184 @@
 import React from "react";
 
 /**
- * VinLifeSkill robot mascot — provided by product. Do not change colors / shape.
- * Includes the leaf "V" logo inside the chest panel.
+ * VinLifeSkill mascot — a friendly talking sprout in a blue pot.
+ * Kept under the original component name so all existing imports keep working.
+ *
+ * Animations (defined in App.css):
+ *   .sprout-body   → gentle breathing/idle sway
+ *   .sprout-wave   → right leaf waving (replaces previous robot-wave)
+ *   .sprout-blink  → eyes blinking
+ *   .sprout-dew    → glowing dewdrop pulse (replaces robot-ping)
  */
 export function RobotMascot({ className = "" }) {
   return (
     <span className={`inline-block ${className}`} aria-hidden="true">
-      <svg viewBox="0 0 120 150" className="h-full w-full overflow-visible">
-        <ellipse cx="60" cy="142" rx="26" ry="5" fill="#1e3a8a" opacity="0.12" />
-        <line x1="60" y1="24" x2="60" y2="13" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="60" cy="9" r="5" fill="#22c55e" />
-        <circle cx="60" cy="9" r="5" fill="#22c55e" className="robot-ping" />
-        <rect x="46" y="116" width="11" height="18" rx="5" fill="#1d4ed8" />
-        <rect x="63" y="116" width="11" height="18" rx="5" fill="#1d4ed8" />
-        <rect x="42" y="130" width="17" height="7" rx="3.5" fill="#1e3a8a" />
-        <rect x="61" y="130" width="17" height="7" rx="3.5" fill="#1e3a8a" />
-        <rect x="24" y="80" width="12" height="30" rx="6" fill="#1d4ed8" />
-        <circle cx="30" cy="112" r="7" fill="#3b82f6" />
-        <rect x="36" y="74" width="48" height="44" rx="16" fill="#2563eb" />
-        <rect x="44" y="84" width="32" height="20" rx="8" fill="#1e40af" />
+      <svg viewBox="0 0 120 160" className="h-full w-full overflow-visible">
         <defs>
-          <linearGradient id="robotLogoBg" x1="43" y1="76" x2="77" y2="110" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#60a5fa" />
-            <stop offset="0.52" stopColor="#2563eb" />
-            <stop offset="1" stopColor="#10b981" />
+          <linearGradient id="sprout-pot" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#3b82f6" />
+            <stop offset="100%" stopColor="#1d4ed8" />
           </linearGradient>
-          <radialGradient id="robotLogoShine" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(55 84) rotate(52) scale(25)">
-            <stop stopColor="#ffffff" stopOpacity="0.42" />
-            <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+          <linearGradient id="sprout-leaf-back" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#4ade80" />
+            <stop offset="100%" stopColor="#15803d" />
+          </linearGradient>
+          <linearGradient id="sprout-leaf-front" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#86efac" />
+            <stop offset="55%" stopColor="#22c55e" />
+            <stop offset="100%" stopColor="#15803d" />
+          </linearGradient>
+          <radialGradient id="sprout-dew" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stopColor="#a7f3d0" />
+            <stop offset="60%" stopColor="#22c55e" />
+            <stop offset="100%" stopColor="#0f5132" />
           </radialGradient>
         </defs>
+
+        {/* ground shadow */}
+        <ellipse cx="60" cy="154" rx="30" ry="4" fill="#1e3a8a" opacity="0.12" />
+
+        {/* idle bobbing group: head + leaves */}
+        <g className="sprout-body" style={{ transformOrigin: "60px 110px" }}>
+          {/* stem */}
+          <path
+            d="M60 108 Q58 96 60 80"
+            stroke="#15803d"
+            strokeWidth="4"
+            fill="none"
+            strokeLinecap="round"
+          />
+
+          {/* back-left leaf (ear) */}
+          <g style={{ transformOrigin: "44px 70px" }}>
+            <ellipse
+              cx="44"
+              cy="58"
+              rx="13"
+              ry="22"
+              transform="rotate(-28 44 58)"
+              fill="url(#sprout-leaf-back)"
+            />
+            <path
+              d="M50 46 Q44 60 39 70"
+              stroke="#166534"
+              strokeWidth="1.1"
+              fill="none"
+              opacity="0.5"
+            />
+          </g>
+
+          {/* back-right leaf (waving hand) */}
+          <g className="sprout-wave" style={{ transformOrigin: "76px 72px" }}>
+            <ellipse
+              cx="76"
+              cy="58"
+              rx="13"
+              ry="22"
+              transform="rotate(28 76 58)"
+              fill="url(#sprout-leaf-back)"
+            />
+            <path
+              d="M70 46 Q76 60 81 70"
+              stroke="#166534"
+              strokeWidth="1.1"
+              fill="none"
+              opacity="0.5"
+            />
+          </g>
+
+          {/* face leaf — heart-shaped body */}
+          <path
+            d="M60 102
+               C 24 102, 20 56, 44 44
+               C 53 40, 58 50, 60 60
+               C 62 50, 67 40, 76 44
+               C 100 56, 96 102, 60 102 Z"
+            fill="url(#sprout-leaf-front)"
+            stroke="#15803d"
+            strokeWidth="1.2"
+          />
+
+          {/* subtle leaf shine */}
+          <path
+            d="M40 56 Q52 50 58 64"
+            stroke="#ffffff"
+            strokeWidth="2"
+            fill="none"
+            opacity="0.35"
+            strokeLinecap="round"
+          />
+
+          {/* central vein */}
+          <path
+            d="M60 60 L60 96"
+            stroke="#166534"
+            strokeWidth="1"
+            fill="none"
+            opacity="0.4"
+            strokeLinecap="round"
+          />
+
+          {/* cheeks */}
+          <circle cx="44" cy="80" r="3.2" fill="#fca5a5" opacity="0.8" />
+          <circle cx="76" cy="80" r="3.2" fill="#fca5a5" opacity="0.8" />
+
+          {/* eyes (with blink) */}
+          <g className="sprout-blink" style={{ transformOrigin: "60px 70px" }}>
+            <ellipse cx="51" cy="70" rx="3.6" ry="4.8" fill="#0b1e3f" />
+            <ellipse cx="69" cy="70" rx="3.6" ry="4.8" fill="#0b1e3f" />
+            <circle cx="52.4" cy="68.2" r="1.3" fill="#ffffff" />
+            <circle cx="70.4" cy="68.2" r="1.3" fill="#ffffff" />
+          </g>
+
+          {/* smile */}
+          <path
+            d="M52 82 Q60 90 68 82"
+            stroke="#0b1e3f"
+            strokeWidth="2.6"
+            fill="none"
+            strokeLinecap="round"
+          />
+
+          {/* small mouth highlight */}
+          <path
+            d="M57 86 Q60 88 63 86"
+            stroke="#0b1e3f"
+            strokeWidth="1.4"
+            fill="none"
+            strokeLinecap="round"
+            opacity="0.5"
+          />
+        </g>
+
+        {/* dewdrop on top with pulsing glow */}
         <g>
-          <rect x="43" y="78" width="34" height="30" rx="9" fill="url(#robotLogoBg)" />
-          <rect x="43" y="78" width="34" height="30" rx="9" fill="url(#robotLogoShine)" />
-          <path d="M60 104 L60 97" stroke="#ffffff" strokeWidth="2.9" strokeLinecap="round" />
-          <path d="M60 99 C55.8 94.6 51.8 88.7 48 84.5 C50.2 91.5 54 96.6 60 99 Z" fill="#ffffff" />
-          <path d="M60 99 C64.2 94.6 68.2 88.7 72 84.5 C69.8 91.5 66 96.6 60 99 Z" fill="#ffffff" fillOpacity="0.9" />
+          <circle
+            cx="60"
+            cy="22"
+            r="7"
+            fill="url(#sprout-dew)"
+            className="sprout-dew"
+            style={{ transformOrigin: "60px 22px" }}
+          />
+          <circle cx="60" cy="22" r="5" fill="url(#sprout-dew)" />
+          <ellipse cx="58" cy="20" rx="1.6" ry="2.2" fill="#ffffff" opacity="0.75" />
         </g>
-        <rect x="32" y="26" width="56" height="46" rx="18" fill="#ffffff" stroke="#bfdbfe" strokeWidth="3" />
-        <rect x="28" y="42" width="7" height="14" rx="3.5" fill="#93c5fd" />
-        <rect x="85" y="42" width="7" height="14" rx="3.5" fill="#93c5fd" />
-        <rect x="40" y="34" width="40" height="26" rx="13" fill="#1e3a8a" />
-        <circle cx="52" cy="47" r="4.5" fill="#38bdf8" />
-        <circle cx="68" cy="47" r="4.5" fill="#38bdf8" />
-        <path d="M53 54 Q60 59 67 54" stroke="#38bdf8" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-        <g className="robot-wave">
-          <rect x="83" y="46" width="12" height="38" rx="6" fill="#1d4ed8" />
-          <circle cx="89" cy="44" r="9" fill="#3b82f6" />
-          <circle cx="89" cy="44" r="9" fill="none" stroke="#1d4ed8" strokeWidth="2" />
-        </g>
+
+        {/* pot rim */}
+        <rect x="32" y="108" width="56" height="11" rx="3" fill="#2563eb" />
+        <rect x="34" y="110" width="52" height="3" rx="1.5" fill="#60a5fa" opacity="0.55" />
+
+        {/* pot body */}
+        <path
+          d="M38 119 L82 119 L78 148 L42 148 Z"
+          fill="url(#sprout-pot)"
+        />
+        {/* pot highlight */}
+        <rect x="46" y="123" width="5" height="20" rx="2.5" fill="#ffffff" opacity="0.18" />
+        {/* soil line */}
+        <ellipse cx="60" cy="114" rx="22" ry="2.4" fill="#7c2d12" />
+        <ellipse cx="60" cy="114" rx="22" ry="2.4" fill="#1e293b" opacity="0.4" />
       </svg>
     </span>
   );

@@ -3,8 +3,77 @@
     background-color: #F4F7FB;
 }
 
-/* ─────────────  RobotMascot animations  ───────────── */
+/* ─────────────  Sprout mascot animations  ───────────── */
 
+/* gentle idle bobbing / breathing of the whole sprout */
+.sprout-body {
+    transform-box: fill-box;
+    animation: sprout-breathe 4s ease-in-out infinite;
+}
+
+@keyframes sprout-breathe {
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-2px) scale(1.015);
+    }
+}
+
+/* right leaf waving */
+.sprout-wave {
+    transform-box: fill-box;
+    animation: sprout-wave 2.4s ease-in-out infinite;
+}
+
+@keyframes sprout-wave {
+    0%,
+    100% {
+        transform: rotate(-6deg);
+    }
+    50% {
+        transform: rotate(14deg);
+    }
+}
+
+/* eyes blinking every ~4s */
+.sprout-blink {
+    transform-box: fill-box;
+    animation: sprout-blink 4.6s infinite;
+}
+
+@keyframes sprout-blink {
+    0%,
+    92%,
+    100% {
+        transform: scaleY(1);
+    }
+    95%,
+    97% {
+        transform: scaleY(0.1);
+    }
+}
+
+/* dewdrop pulsing halo */
+.sprout-dew {
+    transform-box: fill-box;
+    animation: sprout-dew 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes sprout-dew {
+    0% {
+        transform: scale(1);
+        opacity: 0.85;
+    }
+    75%,
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+/* Legacy robot animations kept so the original mascot SVG (if still present anywhere) doesn't break */
 .robot-ping {
     transform-origin: 60px 9px;
     animation: robot-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
@@ -38,6 +107,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .sprout-body,
+    .sprout-wave,
+    .sprout-blink,
+    .sprout-dew,
     .robot-ping,
     .robot-wave {
         animation: none;
