@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   LogOut,
   ClipboardCheck,
@@ -374,20 +375,26 @@ const ActivityCard = ({ a }) => {
         <div className="mt-5">
           {isDone ? (
             <Button
+              asChild
               data-testid={STUDENT.activityAction(a.id)}
               variant="outline"
               className="w-full h-10 rounded-xl border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-medium"
             >
-              <RotateCcw className="mr-2 h-4 w-4" />
-              Xem lại
+              <Link to={`/activity/${a.id}`}>
+                <RotateCcw className="mr-2 h-4 w-4" />
+                Xem lại
+              </Link>
             </Button>
           ) : (
             <Button
+              asChild
               data-testid={STUDENT.activityAction(a.id)}
               className="w-full h-10 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-medium shadow-sm"
             >
-              <MessageCircle className="mr-2 h-4 w-4" />
-              Trò chuyện với AI
+              <Link to={`/activity/${a.id}`}>
+                <MessageCircle className="mr-2 h-4 w-4" />
+                Trò chuyện với AI
+              </Link>
             </Button>
           )}
         </div>

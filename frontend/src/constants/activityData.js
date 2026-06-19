@@ -1,0 +1,148 @@
+// Test IDs for the Activity Detail page.
+export const ACTIVITY = {
+  page: 'activity-page',
+  back: 'activity-back-link',
+  title: 'activity-detail-title',
+  meta: 'activity-detail-meta',
+  progressRing: 'activity-progress-ring',
+  progressPercent: 'activity-progress-percent',
+  progressCount: 'activity-progress-count',
+
+  timeline: 'activity-timeline',
+  timelineTitle: 'activity-timeline-title',
+  timelineCount: 'activity-timeline-count',
+  timelineStep: (id) => `activity-timeline-step-${id}`,
+
+  scenariosList: 'activity-scenarios-list',
+  scenarioCard: (id) => `activity-scenario-card-${id}`,
+  scenarioTitle: (id) => `activity-scenario-title-${id}`,
+  scenarioStatus: (id) => `activity-scenario-status-${id}`,
+  scenarioDesc: (id) => `activity-scenario-desc-${id}`,
+  scenarioAction: (id) => `activity-scenario-action-${id}`,
+  scenarioScore: (id) => `activity-scenario-score-${id}`,
+};
+
+// Shared activity dataset (mock) — used by both the dashboard and the detail page.
+// status: 'completed' | 'in_progress' | 'not_started' | 'locked'
+export const ACTIVITY_DETAILS = {
+  a1: {
+    id: 'a1',
+    classCode: '10A1',
+    skill: 'Giải quyết vấn đề',
+    teacher: 'Đoàn Xuân Thạch',
+    title: 'Kỹ năng từ chối',
+    status: 'completed',
+    scenarios: [
+      {
+        id: 1,
+        title: 'Tình huống 1',
+        desc: "Bạn thân của bạn rủ bạn trốn học tiết cuối để đi xem phim mới ra rạp mà bạn ấy rất muốn xem. Bạn biết đây là tiết học quan trọng và không muốn bỏ lỡ.",
+        status: 'completed',
+        score: 5,
+        energy: 10,
+      },
+      {
+        id: 2,
+        title: 'Tình huống 2',
+        desc: "Trong một buổi họp nhóm để làm bài tập lớn, một vài bạn trong nhóm đề nghị mọi người cùng nhau 'góp tiền' để thuê người làm hộ phần khó nhất của bài, vì cho rằng sẽ nhanh và điểm cao hơn. Bạn không đồng ý với cách làm này.",
+        status: 'completed',
+        score: 4,
+        energy: 10,
+      },
+    ],
+  },
+  a2: {
+    id: 'a2',
+    classCode: '10A1',
+    skill: 'Giải quyết vấn đề',
+    teacher: 'Đoàn Xuân Thạch',
+    title: 'Rèn luyện kỹ năng giải quyết vấn đề học đường',
+    status: 'not_started',
+    scenarios: [
+      {
+        id: 1,
+        title: 'Tình huống 1',
+        desc: "Trong giờ ra chơi, em chứng kiến một bạn trong lớp bị mấy bạn khác trêu chọc, lấy đồ. Bạn ấy có vẻ rất buồn nhưng không dám lên tiếng. Em sẽ làm gì trong tình huống này?",
+        status: 'not_started',
+        score: 0,
+        energy: 10,
+      },
+      {
+        id: 2,
+        title: 'Tình huống 2',
+        desc: "Em vừa nhận điểm thấp trong bài kiểm tra Toán mặc dù đã ôn rất kỹ. Em cảm thấy thất vọng và mất động lực học môn này. Em sẽ làm gì để cải thiện?",
+        status: 'locked',
+        score: 0,
+        energy: 10,
+      },
+    ],
+  },
+  a3: {
+    id: 'a3',
+    classCode: '10A1',
+    skill: 'Giải quyết vấn đề',
+    teacher: 'Đoàn Xuân Thạch',
+    title: 'Rèn luyện kỹ năng giải quyết vấn đề',
+    status: 'not_started',
+    scenarios: [
+      {
+        id: 1,
+        title: 'Tình huống 1',
+        desc: "Khi làm việc nhóm, một thành viên không chịu đóng góp, để mọi gánh nặng cho các bạn khác. Em sẽ xử lý ra sao?",
+        status: 'not_started',
+        score: 0,
+        energy: 10,
+      },
+      {
+        id: 2,
+        title: 'Tình huống 2',
+        desc: "Em được giao một dự án có nhiều bước phức tạp, không biết bắt đầu từ đâu. Em sẽ áp dụng phương pháp nào?",
+        status: 'locked',
+        score: 0,
+        energy: 10,
+      },
+      {
+        id: 3,
+        title: 'Tình huống 3',
+        desc: "Một xung đột nhỏ với người bạn thân khiến cả hai khó nói chuyện. Em sẽ làm gì để giải quyết?",
+        status: 'locked',
+        score: 0,
+        energy: 10,
+      },
+    ],
+  },
+  a4: {
+    id: 'a4',
+    classCode: '10A1',
+    skill: 'Tự bảo vệ',
+    teacher: 'Đoàn Xuân Thạch',
+    title: 'Kỹ năng tự chăm sóc và bảo vệ bản thân',
+    status: 'in_progress',
+    scenarios: [
+      {
+        id: 1,
+        title: 'Tình huống 1',
+        desc: "Một người lạ trên mạng nhắn tin làm quen, hỏi thông tin cá nhân và muốn xin số điện thoại của em. Em phản ứng thế nào?",
+        status: 'completed',
+        score: 5,
+        energy: 10,
+      },
+      {
+        id: 2,
+        title: 'Tình huống 2',
+        desc: "Em cảm thấy mệt mỏi, thiếu ngủ và khó tập trung trong lớp. Em sẽ điều chỉnh thói quen sinh hoạt thế nào?",
+        status: 'in_progress',
+        score: 0,
+        energy: 10,
+      },
+      {
+        id: 3,
+        title: 'Tình huống 3',
+        desc: "Trên đường đi học về, có người lạ cố tình bắt chuyện và đề nghị cho em đi nhờ xe. Em xử lý ra sao?",
+        status: 'locked',
+        score: 0,
+        energy: 10,
+      },
+    ],
+  },
+};
