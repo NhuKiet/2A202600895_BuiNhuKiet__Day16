@@ -478,6 +478,10 @@ export default function StudentDashboard() {
               >
                 Các tình huống được giao. Hãy trò chuyện với AI để hoàn thành.
               </p>
+              <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-amber-200/95">
+                <span aria-hidden>⚡</span>
+                Làm nhiệm vụ để nạp năng lượng!
+              </p>
             </div>
 
             {/* Right: Xiaomi-style charging card (dark) */}
