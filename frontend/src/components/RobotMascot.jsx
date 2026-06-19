@@ -1,198 +1,226 @@
 import React from "react";
 
 /**
- * VinLifeSkill mascot — a friendly talking sprout in a blue pot.
- * Kept under the original component name so all existing imports keep working.
+ * VinLifeSkill mascot — a more naturalistic sprout that still talks/interacts.
+ * Two side leaves + one tall central leaf with a small face, sitting on a soil mound.
  *
- * Animations (defined in App.css):
- *   .sprout-body   → gentle breathing/idle sway
- *   .sprout-wave   → right leaf waving (replaces previous robot-wave)
- *   .sprout-blink  → eyes blinking
- *   .sprout-dew    → glowing dewdrop pulse (replaces robot-ping)
+ * Animation hooks (defined in App.css):
+ *   .sprout-body   — gentle idle breathing
+ *   .sprout-wave   — right leaf waving
+ *   .sprout-eye    — eyes blinking (applied per-eye)
+ *   .sprout-dew    — top dew-drop glow pulse
  */
 export function RobotMascot({ className = "" }) {
   return (
     <span className={`inline-block ${className}`} aria-hidden="true">
       <svg viewBox="0 0 120 160" className="h-full w-full overflow-visible">
         <defs>
-          <linearGradient id="sprout-pot" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#3b82f6" />
-            <stop offset="100%" stopColor="#1d4ed8" />
+          <linearGradient id="sm-stem" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#a3e635" />
+            <stop offset="100%" stopColor="#65a30d" />
           </linearGradient>
-          <linearGradient id="sprout-leaf-back" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#4ade80" />
-            <stop offset="100%" stopColor="#15803d" />
+          <linearGradient id="sm-leaf-main" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stopColor="#bbf7d0" />
+            <stop offset="35%" stopColor="#4ade80" />
+            <stop offset="100%" stopColor="#166534" />
           </linearGradient>
-          <linearGradient id="sprout-leaf-front" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id="sm-leaf-side-l" x1="0" y1="0" x2="1" y2="0.6">
             <stop offset="0%" stopColor="#86efac" />
-            <stop offset="55%" stopColor="#22c55e" />
             <stop offset="100%" stopColor="#15803d" />
           </linearGradient>
-          <radialGradient id="sprout-dew" cx="50%" cy="40%" r="60%">
-            <stop offset="0%" stopColor="#a7f3d0" />
+          <linearGradient id="sm-leaf-side-r" x1="1" y1="0" x2="0" y2="0.6">
+            <stop offset="0%" stopColor="#86efac" />
+            <stop offset="100%" stopColor="#15803d" />
+          </linearGradient>
+          <radialGradient id="sm-soil" cx="50%" cy="20%" r="85%">
+            <stop offset="0%" stopColor="#78716c" />
+            <stop offset="55%" stopColor="#292524" />
+            <stop offset="100%" stopColor="#0c0a09" />
+          </radialGradient>
+          <radialGradient id="sm-dew" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stopColor="#d1fae5" />
             <stop offset="60%" stopColor="#22c55e" />
             <stop offset="100%" stopColor="#0f5132" />
           </radialGradient>
+          <filter id="sm-shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2" />
+          </filter>
         </defs>
 
-        {/* ground shadow */}
-        <ellipse cx="60" cy="154" rx="30" ry="4" fill="#1e3a8a" opacity="0.12" />
+        {/* ground cast shadow */}
+        <ellipse cx="60" cy="156" rx="46" ry="4" fill="#0f172a" opacity="0.18" filter="url(#sm-shadow)" />
 
-        {/* idle bobbing group: head + leaves */}
-        <g className="sprout-body" style={{ transformOrigin: "60px 112px" }}>
-          {/* stem (emerges from the soil up into the leaf base) */}
+        {/* soil mound */}
+        <path
+          d="M8 138 Q60 118 112 138 Q108 156 60 156 Q12 156 8 138 Z"
+          fill="url(#sm-soil)"
+        />
+        {/* soil chunks for texture */}
+        <ellipse cx="24" cy="138" rx="5" ry="3" fill="#1c1917" opacity="0.7" />
+        <ellipse cx="36" cy="133" rx="3.5" ry="2" fill="#44403c" opacity="0.7" />
+        <ellipse cx="82" cy="136" rx="4" ry="2.4" fill="#1c1917" opacity="0.7" />
+        <ellipse cx="96" cy="139" rx="4" ry="2.4" fill="#44403c" opacity="0.7" />
+        <ellipse cx="50" cy="142" rx="3.5" ry="2" fill="#1c1917" opacity="0.6" />
+        <ellipse cx="72" cy="143" rx="3" ry="1.8" fill="#1c1917" opacity="0.6" />
+        <circle cx="46" cy="135" r="1.2" fill="#78716c" opacity="0.6" />
+        <circle cx="64" cy="132" r="1" fill="#78716c" opacity="0.6" />
+        <circle cx="86" cy="133" r="1.2" fill="#78716c" opacity="0.5" />
+        {/* top soil highlight */}
+        <path
+          d="M22 130 Q60 122 98 130"
+          stroke="#a8a29e"
+          strokeWidth="0.7"
+          fill="none"
+          opacity="0.35"
+        />
+
+        {/* full mascot group — gentle idle breathing */}
+        <g className="sprout-body" style={{ transformOrigin: "60px 138px" }}>
+          {/* main stem */}
           <path
-            d="M60 114 Q58 100 60 78"
-            stroke="#15803d"
-            strokeWidth="4"
+            d="M60 138 Q57 110 60 82"
+            stroke="url(#sm-stem)"
+            strokeWidth="3.6"
             fill="none"
             strokeLinecap="round"
           />
           {/* stem highlight */}
           <path
-            d="M60 110 Q59 98 60 82"
-            stroke="#bbf7d0"
-            strokeWidth="1.4"
+            d="M60 134 Q58 110 60 86"
+            stroke="#ecfccb"
+            strokeWidth="1.3"
             fill="none"
             strokeLinecap="round"
-            opacity="0.6"
+            opacity="0.55"
           />
 
-          {/* back-left leaf (ear) */}
-          <g style={{ transformOrigin: "44px 72px" }}>
-            <ellipse
-              cx="44"
-              cy="58"
-              rx="13"
-              ry="22"
-              transform="rotate(-28 44 58)"
-              fill="url(#sprout-leaf-back)"
-            />
+          {/* LEFT side leaf — pointed, angled outward */}
+          <g>
             <path
-              d="M50 46 Q44 60 39 70"
-              stroke="#166534"
-              strokeWidth="1.1"
+              d="M60 82
+                 C 50 78, 36 70, 22 56
+                 C 18 50, 22 44, 30 46
+                 C 44 52, 56 70, 60 82 Z"
+              fill="url(#sm-leaf-side-l)"
+              stroke="#14532d"
+              strokeWidth="0.6"
+            />
+            {/* mid vein */}
+            <path
+              d="M28 50 Q44 62 58 80"
+              stroke="#14532d"
+              strokeWidth="0.7"
               fill="none"
               opacity="0.5"
             />
+            {/* tiny side veins */}
+            <path d="M36 56 L31 60" stroke="#14532d" strokeWidth="0.5" opacity="0.45" />
+            <path d="M44 64 L38 70" stroke="#14532d" strokeWidth="0.5" opacity="0.45" />
+            {/* leaf highlight */}
+            <path d="M30 50 Q40 56 50 70" stroke="#ffffff" strokeWidth="1.2" fill="none" opacity="0.32" strokeLinecap="round" />
           </g>
 
-          {/* back-right leaf (waving hand) */}
-          <g className="sprout-wave" style={{ transformOrigin: "76px 74px" }}>
-            <ellipse
-              cx="76"
-              cy="58"
-              rx="13"
-              ry="22"
-              transform="rotate(28 76 58)"
-              fill="url(#sprout-leaf-back)"
+          {/* RIGHT side leaf — pointed, angled outward + waving */}
+          <g className="sprout-wave" style={{ transformOrigin: "60px 82px" }}>
+            <path
+              d="M60 82
+                 C 70 78, 84 70, 98 56
+                 C 102 50, 98 44, 90 46
+                 C 76 52, 64 70, 60 82 Z"
+              fill="url(#sm-leaf-side-r)"
+              stroke="#14532d"
+              strokeWidth="0.6"
             />
             <path
-              d="M70 46 Q76 60 81 70"
-              stroke="#166534"
-              strokeWidth="1.1"
+              d="M92 50 Q76 62 62 80"
+              stroke="#14532d"
+              strokeWidth="0.7"
               fill="none"
               opacity="0.5"
             />
+            <path d="M84 56 L89 60" stroke="#14532d" strokeWidth="0.5" opacity="0.45" />
+            <path d="M76 64 L82 70" stroke="#14532d" strokeWidth="0.5" opacity="0.45" />
+            <path d="M90 50 Q80 56 70 70" stroke="#ffffff" strokeWidth="1.2" fill="none" opacity="0.32" strokeLinecap="round" />
           </g>
 
-          {/* face leaf — heart-shaped body, tapered into the pot */}
+          {/* CENTRAL tall leaf — main "head" with subtle face */}
           <path
-            d="M60 114
-               C 24 108, 20 56, 44 44
-               C 53 40, 58 50, 60 60
-               C 62 50, 67 40, 76 44
-               C 100 56, 96 108, 60 114 Z"
-            fill="url(#sprout-leaf-front)"
-            stroke="#15803d"
-            strokeWidth="1.2"
+            d="M60 18
+               C 32 32, 36 76, 60 84
+               C 84 76, 88 32, 60 18 Z"
+            fill="url(#sm-leaf-main)"
+            stroke="#14532d"
+            strokeWidth="0.8"
           />
-
-          {/* subtle leaf shine */}
+          {/* central vein */}
           <path
-            d="M40 56 Q52 50 58 64"
+            d="M60 22 L60 82"
+            stroke="#14532d"
+            strokeWidth="0.9"
+            fill="none"
+            opacity="0.55"
+            strokeLinecap="round"
+          />
+          {/* secondary veins (left + right pairs) */}
+          <path d="M60 32 Q50 34 44 40" stroke="#14532d" strokeWidth="0.55" fill="none" opacity="0.42" />
+          <path d="M60 32 Q70 34 76 40" stroke="#14532d" strokeWidth="0.55" fill="none" opacity="0.42" />
+          <path d="M60 44 Q48 47 40 56" stroke="#14532d" strokeWidth="0.55" fill="none" opacity="0.42" />
+          <path d="M60 44 Q72 47 80 56" stroke="#14532d" strokeWidth="0.55" fill="none" opacity="0.42" />
+          <path d="M60 58 Q49 61 42 70" stroke="#14532d" strokeWidth="0.5" fill="none" opacity="0.35" />
+          <path d="M60 58 Q71 61 78 70" stroke="#14532d" strokeWidth="0.5" fill="none" opacity="0.35" />
+          {/* highlight */}
+          <path
+            d="M50 28 Q56 30 58 42"
             stroke="#ffffff"
             strokeWidth="2"
             fill="none"
-            opacity="0.35"
+            opacity="0.42"
             strokeLinecap="round"
           />
 
-          {/* central vein */}
-          <path
-            d="M60 60 L60 108"
-            stroke="#166534"
-            strokeWidth="1"
-            fill="none"
-            opacity="0.4"
-            strokeLinecap="round"
-          />
+          {/* FACE — small & subtle on the central leaf */}
+          <circle cx="49" cy="60" r="2.4" fill="#fda4af" opacity="0.55" />
+          <circle cx="71" cy="60" r="2.4" fill="#fda4af" opacity="0.55" />
 
-          {/* cheeks */}
-          <circle cx="44" cy="80" r="3.2" fill="#fca5a5" opacity="0.8" />
-          <circle cx="76" cy="80" r="3.2" fill="#fca5a5" opacity="0.8" />
-
-          {/* eyes — blink per-eye so each closes around its own center */}
-          <g
-            className="sprout-eye"
-            style={{ transformBox: "fill-box", transformOrigin: "center" }}
-          >
-            <ellipse cx="51" cy="70" rx="3.6" ry="4.8" fill="#172554" />
-            <circle cx="52.4" cy="68.2" r="1.3" fill="#ffffff" />
+          <g className="sprout-eye" style={{ transformBox: "fill-box", transformOrigin: "center" }}>
+            <ellipse cx="53" cy="54" rx="2.3" ry="3.1" fill="#0f172a" />
+            <circle cx="53.7" cy="52.8" r="0.9" fill="#ffffff" />
           </g>
-          <g
-            className="sprout-eye"
-            style={{ transformBox: "fill-box", transformOrigin: "center" }}
-          >
-            <ellipse cx="69" cy="70" rx="3.6" ry="4.8" fill="#172554" />
-            <circle cx="70.4" cy="68.2" r="1.3" fill="#ffffff" />
+          <g className="sprout-eye" style={{ transformBox: "fill-box", transformOrigin: "center" }}>
+            <ellipse cx="67" cy="54" rx="2.3" ry="3.1" fill="#0f172a" />
+            <circle cx="67.7" cy="52.8" r="0.9" fill="#ffffff" />
           </g>
 
           {/* smile */}
           <path
-            d="M52 82 Q60 90 68 82"
-            stroke="#172554"
-            strokeWidth="2.6"
+            d="M55 64 Q60 70 65 64"
+            stroke="#0f172a"
+            strokeWidth="1.7"
             fill="none"
             strokeLinecap="round"
           />
           <path
-            d="M57 86 Q60 88 63 86"
-            stroke="#172554"
-            strokeWidth="1.4"
+            d="M58 67 Q60 68.5 62 67"
+            stroke="#0f172a"
+            strokeWidth="0.9"
             fill="none"
             strokeLinecap="round"
             opacity="0.5"
           />
         </g>
 
-        {/* dewdrop on top with pulsing glow */}
-        <g>
-          <circle
-            cx="60"
-            cy="22"
-            r="7"
-            fill="url(#sprout-dew)"
-            className="sprout-dew"
-            style={{ transformOrigin: "60px 22px" }}
-          />
-          <circle cx="60" cy="22" r="5" fill="url(#sprout-dew)" />
-          <ellipse cx="58" cy="20" rx="1.6" ry="2.2" fill="#ffffff" opacity="0.75" />
-        </g>
-
-        {/* pot rim — slightly raised so the leaf taper meets it */}
-        <rect x="32" y="110" width="56" height="11" rx="3" fill="#2563eb" />
-        <rect x="34" y="112" width="52" height="3" rx="1.5" fill="#60a5fa" opacity="0.55" />
-
-        {/* pot body */}
-        <path
-          d="M38 121 L82 121 L78 150 L42 150 Z"
-          fill="url(#sprout-pot)"
+        {/* dewdrop on the very tip with pulsing aura */}
+        <circle
+          cx="60"
+          cy="14"
+          r="5.2"
+          fill="url(#sm-dew)"
+          className="sprout-dew"
+          style={{ transformBox: "fill-box", transformOrigin: "center" }}
+          opacity="0.7"
         />
-        {/* pot highlight */}
-        <rect x="46" y="125" width="5" height="20" rx="2.5" fill="#ffffff" opacity="0.18" />
-        {/* soil line tucked under the rim */}
-        <ellipse cx="60" cy="116" rx="22" ry="2.4" fill="#1f2937" opacity="0.55" />
+        <circle cx="60" cy="14" r="3" fill="url(#sm-dew)" />
+        <ellipse cx="58.8" cy="12.8" rx="0.9" ry="1.3" fill="#ffffff" opacity="0.85" />
       </svg>
     </span>
   );
