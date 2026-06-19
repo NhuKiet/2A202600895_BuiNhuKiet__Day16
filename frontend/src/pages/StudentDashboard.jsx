@@ -83,7 +83,13 @@ const STATUS_META = {
 };
 
 /* Circular progress ring used in hero. */
-const ProgressRing = ({ value = 0, size = 110, stroke = 9 }) => {
+const ProgressRing = ({
+  value = 0,
+  size = 110,
+  stroke = 9,
+  trackColor = "rgba(255,255,255,0.25)",
+  barColor = "#ffffff",
+}) => {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const offset = c - (value / 100) * c;
@@ -93,7 +99,7 @@ const ProgressRing = ({ value = 0, size = 110, stroke = 9 }) => {
         cx={size / 2}
         cy={size / 2}
         r={r}
-        stroke="rgba(255,255,255,0.25)"
+        stroke={trackColor}
         strokeWidth={stroke}
         fill="transparent"
       />
@@ -101,7 +107,7 @@ const ProgressRing = ({ value = 0, size = 110, stroke = 9 }) => {
         cx={size / 2}
         cy={size / 2}
         r={r}
-        stroke="#ffffff"
+        stroke={barColor}
         strokeWidth={stroke}
         strokeLinecap="round"
         fill="transparent"
@@ -332,25 +338,31 @@ export default function StudentDashboard() {
               </p>
             </div>
 
-            {/* Right: progress ring */}
+            {/* Right: progress ring — solid white card for high readability */}
             <div
               data-testid={STUDENT.heroProgressRing}
-              className="flex shrink-0 items-center gap-4 rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-sm ring-1 ring-white/20"
+              className="flex shrink-0 items-center gap-4 rounded-2xl bg-white px-5 py-4 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.35)] ring-1 ring-slate-100"
             >
               <div className="relative inline-flex items-center justify-center">
-                <ProgressRing value={stats.overall} size={92} stroke={8} />
+                <ProgressRing
+                  value={stats.overall}
+                  size={92}
+                  stroke={9}
+                  trackColor="#E2E8F0"
+                  barColor="#2563EB"
+                />
                 <span
                   data-testid={STUDENT.heroProgressPercent}
-                  className="absolute text-lg font-bold text-white"
+                  className="absolute text-lg font-bold text-slate-900"
                 >
                   {stats.overall}%
                 </span>
               </div>
               <div className="leading-tight">
-                <p data-testid={STUDENT.heroProgressLabel} className="text-sm font-medium text-white">
+                <p data-testid={STUDENT.heroProgressLabel} className="text-sm font-semibold text-slate-900">
                   Tiến độ chung
                 </p>
-                <p data-testid={STUDENT.heroProgressCount} className="text-xs text-white/80">
+                <p data-testid={STUDENT.heroProgressCount} className="mt-0.5 text-xs text-slate-500">
                   {stats.doneScenarios}/{stats.totalScenarios} tình huống
                 </p>
               </div>
