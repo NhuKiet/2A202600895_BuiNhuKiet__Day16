@@ -262,7 +262,12 @@ export default function StudentDashboard() {
       {/* ─── Header ─── */}
       <header className="w-full bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75 border-b border-slate-100">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-          <a href="#" data-testid={STUDENT.logoLink} className="flex items-center">
+          <a
+            href="/"
+            data-testid={STUDENT.logoLink}
+            onClick={(e) => e.preventDefault()}
+            className="flex items-center"
+          >
             <VinLifeSkillLogo />
           </a>
 
