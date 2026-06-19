@@ -310,18 +310,6 @@ export default function ActivityDetail() {
               >
                 Hãy hoàn thành các tình huống dưới đây bằng cách trò chuyện với AI. Mỗi ải vượt qua sẽ nạp thêm <span className="text-amber-600 font-semibold">năng lượng</span> cho hành trình của em.
               </p>
-
-              <div className="mt-4">
-                <Button
-                  asChild
-                  data-testid="activity-enter-play"
-                  className="h-11 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold shadow-[0_10px_24px_-10px_rgba(16,185,129,0.7)]"
-                >
-                  <Link to={`/activity/${activity.id}/play`}>
-                    🎮 Vào hành trình ải
-                  </Link>
-                </Button>
-              </div>
             </div>
           </div>
         </section>
