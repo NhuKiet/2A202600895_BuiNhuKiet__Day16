@@ -91,6 +91,61 @@ const STATUS_META = {
   },
 };
 
+/* Circular battery-style progress used in hero — animates from 0 → value on mount. */
+const CircularBattery = ({ value = 0, size = 110, stroke = 10 }) => {
+  const [fill, setFill] = useState(0);
+  useEffect(() => {
+    const t = setTimeout(() => setFill(value), 120);
+    return () => clearTimeout(t);
+  }, [value]);
+
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const offset = c - (fill / 100) * c;
+
+  return (
+    <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
+      <svg width={size} height={size} className="-rotate-90">
+        <defs>
+          <linearGradient id="cb-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#2563EB" />
+            <stop offset="100%" stopColor="#10B981" />
+          </linearGradient>
+        </defs>
+        {/* track */}
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          stroke="#E2E8F0"
+          strokeWidth={stroke}
+          fill="transparent"
+        />
+        {/* charging fill */}
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          stroke="url(#cb-grad)"
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          fill="transparent"
+          strokeDasharray={c}
+          strokeDashoffset={offset}
+          style={{ transition: "stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1)" }}
+        />
+      </svg>
+      {/* center label */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
+        <span className="text-[11px] font-medium text-slate-400 tracking-wide">⚡ Đang nạp</span>
+        <span className="mt-0.5 text-[1.35rem] font-bold text-slate-900 tabular-nums">
+          {Math.round(fill)}%
+        </span>
+      </div>
+    </div>
+  );
+};
+
 /* Battery-style progress used in hero — fills from 0 → value on mount. */
 const BatteryProgress = ({ value = 0, width = 200 }) => {
   const [fill, setFill] = useState(0);
@@ -337,26 +392,26 @@ export default function StudentDashboard() {
               </p>
             </div>
 
-            {/* Right: battery-style progress */}
+            {/* Right: circular battery-charging progress */}
             <div
               data-testid={STUDENT.heroProgressRing}
-              className="flex shrink-0 flex-col gap-2.5 rounded-2xl bg-white px-5 py-4 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.35)] ring-1 ring-slate-100 min-w-[260px]"
+              className="flex shrink-0 items-center gap-4 rounded-2xl bg-white px-5 py-4 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.35)] ring-1 ring-slate-100"
             >
-              <div className="flex items-center justify-between gap-4">
+              <CircularBattery value={stats.overall} size={110} stroke={10} />
+              <div className="leading-tight">
                 <p data-testid={STUDENT.heroProgressLabel} className="text-sm font-semibold text-slate-900">
                   Tiến độ chung
                 </p>
+                <p data-testid={STUDENT.heroProgressCount} className="mt-0.5 text-xs text-slate-500 tabular-nums">
+                  {stats.doneScenarios}/{stats.totalScenarios} tình huống
+                </p>
                 <span
                   data-testid={STUDENT.heroProgressPercent}
-                  className="text-xl font-bold text-slate-900 tabular-nums leading-none"
+                  className="sr-only"
                 >
                   {stats.overall}%
                 </span>
               </div>
-              <BatteryProgress value={stats.overall} width={220} />
-              <p data-testid={STUDENT.heroProgressCount} className="text-xs text-slate-500 tabular-nums">
-                {stats.doneScenarios}/{stats.totalScenarios} tình huống
-              </p>
             </div>
           </div>
         </section>
