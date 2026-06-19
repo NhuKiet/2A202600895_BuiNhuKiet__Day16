@@ -162,10 +162,7 @@ const ActivityCard = ({ a }) => {
       data-testid={STUDENT.activityCard(a.id)}
       className="relative flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-slate-100 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] transition-shadow duration-200 hover:shadow-[0_2px_4px_rgba(15,23,42,0.06),0_16px_36px_-14px_rgba(15,23,42,0.18)]"
     >
-      {/* left accent */}
-      <span aria-hidden className={`absolute left-0 top-0 h-full w-1.5 ${meta.accent}`} />
-
-      <div className="flex flex-1 flex-col p-5 pl-6">
+      <div className="flex flex-1 flex-col p-5">
         {/* top row */}
         <div className="flex items-center justify-between">
           <span
